@@ -1,0 +1,31 @@
+{
+  "duration": 30,
+  "cuts": [
+    {
+      "from": 0,
+      "duration": 18
+    },
+    {
+      "from": 15,
+      "duration": 15
+    }
+  ],
+  "captions": [
+    [
+      0,
+      12,
+      "The gate opens."
+    ],
+    [
+      15,
+      30,
+      "One token remains."
+    ]
+  ],
+  "gaps": [
+    [
+      12,
+      3
+    ]
+  ]
+}
