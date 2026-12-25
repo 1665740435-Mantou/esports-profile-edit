@@ -1,0 +1,4 @@
+interface:
+  display_name: "Esports Profile Editing"
+  short_description: "Verify replays, check alternate voiceovers and isolate visual glitches"
+  default_prompt: "Use $esports-profile-edit to match the narration to replays and check both voiceover timelines."

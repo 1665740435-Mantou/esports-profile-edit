@@ -1,0 +1,44 @@
+{
+  "duration": 480,
+  "cuts": [
+    {
+      "from": 0,
+      "duration": 185
+    },
+    {
+      "from": 165,
+      "duration": 195
+    },
+    {
+      "from": 360,
+      "duration": 120
+    }
+  ],
+  "captions": [
+    [
+      0,
+      120,
+      "Watch the wave in mid."
+    ],
+    [
+      180,
+      300,
+      "The jungler is already in the river."
+    ],
+    [
+      330,
+      465,
+      "Both players rotate toward bot."
+    ]
+  ],
+  "gaps": [
+    [
+      120,
+      60
+    ],
+    [
+      300,
+      30
+    ]
+  ]
+}

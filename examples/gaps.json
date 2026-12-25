@@ -1,0 +1,14 @@
+{
+  "gaps": [
+    {
+      "source_second": 2,
+      "output_frame": 120,
+      "duration_frames": 60
+    },
+    {
+      "source_second": 4,
+      "output_frame": 300,
+      "duration_frames": 30
+    }
+  ]
+}
