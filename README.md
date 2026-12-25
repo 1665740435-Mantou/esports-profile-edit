@@ -2,6 +2,21 @@
 
 **A replay verification and editing workflow for League of Legends player profiles.**
 
+**[Source license and exclusions](LICENSING.md)** — MIT covers the Python checker and its tests. The editing guide, agent metadata, example data and media are outside this grant.
+
+## Check a one-second edit
+
+Use Python 3.10 or newer from this directory. Timeline checks use the standard library. Replace `python` with `py -3` on Windows or `python3` where appropriate.
+
+```
+python scripts/check_cut.py examples/pickup.json --fps 30 --json
+python -m unittest discover -s tests -v
+```
+
+[The pickup](examples/pickup.json) has 30 frames, two overlapping shots for a dissolve, and a pause covering frames 12, 13 and 14. The second caption can start at frame 15. The JSON report gives `pause_frames` as 3. An omitted audio comparison leaves `picture_match` null.
+
+Give `--fps` an integer or fraction such as `30000/1001`. All frame ranges include the start and exclude the end. On success, `--json` writes one report to stdout. Input or media validation failures write a diagnostic to stderr and return 1. Install FFmpeg and ffprobe on PATH to exercise the stream test. That test skips when either tool is missing.
+
 While editing a profile of Zhuo Ding, better known as **knight**, I kept coming back to one question. If the narration says the mid laner moved first, can viewers see the decision before the fight begins?
 
 I turned that question into a [repeatable editing guide](SKILL.md) and a [Python timeline checker](scripts/check_cut.py).
@@ -32,8 +47,6 @@ Use this directory as the `esports-profile-edit` skill, or follow the checklist 
 
 The tool checks timing and media streams. I still review the actual footage for player identity, quote context, visible evidence and flashes across cuts. The repository includes no broadcast footage, interviews or voice tracks.
 
----
+## Project notes
 
-**More from my creator portfolio**
-
-[Mawo Match Insights](https://github.com/1665740435-Mantou/mawo-lol-insights) · [Orbit Desk Lab](https://github.com/1665740435-Mantou/orbit-desk-lab) · [Golden Path](https://github.com/1665740435-Mantou/golden-path) · [Nuomi Esports News](https://github.com/1665740435-Mantou/nuomi-esports-template) · [Esports Video Studio](https://github.com/1665740435-Mantou/esports-video-studio)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Version and roadmap](ROADMAP.md) · [Licensing and attribution](LICENSING.md)

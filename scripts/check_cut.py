@@ -22,6 +22,14 @@ def frame(value):
 
 
 def timeline(film, fps, source=None, cues=None):
+    require(isinstance(film, dict), "Film must be an object")
+    for field in ("cuts", "gaps", "captions"):
+        require(isinstance(film.get(field), list), f"{field} must be a list")
+    if source is not None:
+        require(isinstance(source, dict) and isinstance(source.get("gaps"), list),
+                "Source gaps must be a list")
+    if cues is not None:
+        require(isinstance(cues, list), "Sound effects must be a list")
     total = frame(film["duration"])
     require(total > 0 and fps > 0, "Frame count and frame rate must be positive")
     end = 0
@@ -65,6 +73,7 @@ def timeline(film, fps, source=None, cues=None):
         check_range(a, b, "Caption")
         prev = b
     for cue in cues or []:
+        require(isinstance(cue, dict), "Expected an object for each sound cue")
         a = frame(cue["frame"])
         check_range(a, a + frame(cue.get("duration_frames", 1)), "Sound effect")
     return total
@@ -105,18 +114,32 @@ def main():
     ap.add_argument("--gaps")
     ap.add_argument("--sfx")
     ap.add_argument("--pair", nargs=2, metavar=("VOICE_A", "VOICE_B"))
+    ap.add_argument("--json", action="store_true", help="Print one JSON report after all checks pass")
     args = ap.parse_args()
     film = read(args.film)
     cues = read(args.sfx) if args.sfx else None
-    count = timeline(film, args.fps, read(args.gaps) if args.gaps else None, cues)
+    source = read(args.gaps) if args.gaps else None
+    require(not args.gaps or source is not None, "Source gaps must be an object")
+    require(not args.sfx or cues is not None, "Sound effects must be a list")
+    count = timeline(film, args.fps, source, cues)
+    result = dict(frames=count, fps=str(args.fps), shots=len(film["cuts"]),
+                  captions=len(film["captions"]), pauses=len(film["gaps"]),
+                  pause_frames=sum(n for _, n in film["gaps"]),
+                  sound_effects=len(cues) if cues is not None else None,
+                  picture_match=None)
+    if args.pair:
+        (v1, a1), (v2, a2) = [probe(p, count, args.fps) for p in args.pair]
+        require(v1 == v2, "Different frame sizes or video streams. Check whether both cuts should share a picture master.")
+        require(a1 != a2, "Identical audio streams. Check the selected voiceovers.")
+        result["picture_match"] = True
+    if args.json:
+        print(json.dumps(result))
+        return
     print(f"Timeline passed with {count} frames, {len(film['cuts'])} shots, "
           f"{len(film['captions'])} captions, {len(film['gaps'])} pauses")
     if cues is not None:
         print(f"Checked {len(cues)} sound effects, {sum('duration_frames' not in c for c in cues)} with start times only")
     if args.pair:
-        (v1, a1), (v2, a2) = [probe(p, count, args.fps) for p in args.pair]
-        require(v1 == v2, "Different frame sizes or video streams. Check whether both cuts should share a picture master.")
-        require(a1 != a2, "Identical audio streams. Check the selected voiceovers.")
         print(f"Picture match passed at {v1[0]}×{v1[1]} with distinct audio streams")
 
 
@@ -126,4 +149,3 @@ if __name__ == "__main__":
     except (OSError, KeyError, TypeError, IndexError, ValueError, ZeroDivisionError,
             subprocess.CalledProcessError) as exc:
         sys.exit(f"Invalid input or failed check — {exc}")
-
