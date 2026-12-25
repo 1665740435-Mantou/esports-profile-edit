@@ -10,4 +10,4 @@ The checker accepts integer edit frames and rational frame rates. Preserve the m
 
 1. Add a 30000/1001 fixture with multiple pauses and verify that each source boundary is rounded only once.
 2. Improve probe diagnostics for missing stream duration and variable frame rate. Test a container without a declared frame count.
-3. Separate editorial guide permissions from checker permissions before packaging a reusable skill.
+3. Before packaging the guide and agent description with the MIT-licensed checker, document separate permissions for those materials.

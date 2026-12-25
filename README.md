@@ -2,7 +2,7 @@
 
 **A replay verification and editing workflow for League of Legends player profiles.**
 
-**Limited license.** MIT covers only the [listed source files](LICENSING.md). Earlier code, dependencies, media and branding are outside this grant.
+**[Source license and exclusions](LICENSING.md)** — MIT covers the Python checker and its tests. The editing guide, agent metadata, example data and media are outside this grant.
 
 ## Check a one-second edit
 

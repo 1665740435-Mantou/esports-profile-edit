@@ -1,16 +1,34 @@
 # Licensing and attribution
 
-**MIT applies only to the source files below.** Each has an SPDX header. The [MIT text](LICENSES/MIT.txt) uses the public account name `1665740435-Mantou` for the copyright notice.
+Copyright (c) 2026 1665740435-Mantou
+
+The copyright holder licenses the original project code in the files listed below under the [MIT License](LICENSES/MIT.txt), subject to the exclusions on this page. This includes earlier and newly added code, whether written directly or with AI assistance, to the extent the holder has the right to license it.
+
+The list applies even where a file has no SPDX header. A listed file can contain excluded material. Include the MIT copyright and permission notice with copies or substantial portions of the covered code. Preserve all existing notices.
+
+## Covered source files
+
+Paths are relative to the repository root. Only the listed paths are included.
+
+### Timeline and stream checker
+
+- [`scripts/check_cut.py`](scripts/check_cut.py)
+
+### Command-line tests
 
 - [`tests/test_cli.py`](tests/test_cli.py)
 
-This is the complete list for this revision. Only original contributions that the holder is entitled to license are covered. Everything else retains its existing terms. No license is added for unlisted files, data, artwork, fonts, marks or dependencies. An import or build step does not extend the grant. Preserve existing copyright notices.
+## Scope limits
 
-## Existing checker and editing guide
+Files outside the list receive no new license here. This includes the documentation, repository metadata, CI workflows and JSON configuration. Third-party and unverified external code, dependencies, data and fixtures, identity marks, fonts, artwork, images, audio, video and other media are excluded even when embedded in a listed file. MIT covers the test logic. Test inputs and generated media stay outside the grant.
 
-The earlier checker, including the extended `scripts/check_cut.py`, is outside this grant pending confirmation of the earlier source. Verify the provenance of `SKILL.md`, `agents/openai.yaml` and the original examples before offering them under a license. The new test file exercises that checker through its command line.
+Imports, builds and bundled copies do not extend this grant. Existing licenses and copyright notices continue to apply. No trademark or endorsement rights are granted.
 
-The timing examples contain fictional captions and frame positions. No footage, voices, songs or font binaries are included. Player names and game references identify the subject of the guide. They convey no endorsement or rights to broadcast material, trademarks, performances or likenesses.
+## Editing materials and inputs
+
+The grant covers the checker and its test code, including the stream checks. The editing guide `SKILL.md`, the agent description `agents/openai.yaml` and all four JSON inputs under `examples/` (`film.json`, `gaps.json`, `pickup.json` and `sfx.json`) are outside the source list.
+
+Example captions, timing data, generated test clips and audio samples remain separate. No footage, voice, performance, likeness, player identity, game branding or font rights are granted.
 
 ## External tools
 
